@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow all read operations
+    match /{document=**} {
+      allow read: if true;
+    }
+    
+    // Early Access Users Collection - Minimal validation
+    match /earlyAccess/{document} {
+      allow create: if 
+        request.resource.data.name is string &&
+        request.resource.data.email is string &&
+        request.resource.data.consent == true;
+    }
+    
+    // Mock Interview Bookings Collection - Minimal validation
+    match /mockInterviews/{document} {
+      allow create: if 
+        request.resource.data.userEmail is string &&
+        request.resource.data.userName is string;
+    }
+    
+    // Resume Submissions Collection - Minimal validation
+    match /resumeSubmissions/{document} {
+      allow create: if 
+        request.resource.data.userEmail is string &&
+        request.resource.data.userName is string;
+    }
+    
+    // Contact Forms Collection - Minimal validation
+    match /contactForms/{document} {
+      allow create: if 
+        request.resource.data.name is string &&
+        request.resource.data.email is string;
+    }
+    
+    // Newsletter Collection - Minimal validation
+    match /newsletter/{document} {
+      allow create: if 
+        request.resource.data.email is string;
+    }
+  }
+}

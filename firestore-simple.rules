@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions for validation
+    function isValidEmail(email) {
+      return email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+    
+    // Early Access Users Collection - Allow all fields
+    match /earlyAccess/{document} {
+      allow read: if true;
+      allow create: if 
+        request.resource.data.name is string &&
+        request.resource.data.email is string &&
+        isValidEmail(request.resource.data.email) &&
+        request.resource.data.consent == true;
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Mock Interview Bookings Collection - Allow all fields
+    match /mockInterviews/{document} {
+      allow read: if true;
+      allow create: if 
+        request.resource.data.userEmail is string &&
+        request.resource.data.userName is string &&
+        isValidEmail(request.resource.data.userEmail);
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Resume Submissions Collection - Allow all fields
+    match /resumeSubmissions/{document} {
+      allow read: if true;
+      allow create: if 
+        request.resource.data.userEmail is string &&
+        request.resource.data.userName is string &&
+        isValidEmail(request.resource.data.userEmail);
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Contact Forms Collection - Allow all fields
+    match /contactForms/{document} {
+      allow read: if true;
+      allow create: if 
+        request.resource.data.name is string &&
+        request.resource.data.email is string &&
+        isValidEmail(request.resource.data.email);
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Newsletter Collection - Allow all fields
+    match /newsletter/{document} {
+      allow read: if true;
+      allow create: if 
+        request.resource.data.email is string &&
+        isValidEmail(request.resource.data.email);
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
